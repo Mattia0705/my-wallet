@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173d2e">
+  <meta name="description" content="Il mio portafoglio personale">
+  <title>My Wallet</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">♧</div>
+    <div><h1>My Wallet</h1><small>IL MIO PORTAFOGLIO</small></div>
+  </div>
+  <div class="hello">Bentornato! 💚</div>
+</header>
+
+<main>
+  <section class="hero">
+    <small>SALDO DISPONIBILE SULLA CARTA</small>
+    <div class="big" id="balance">0,00 €</div>
+    <div class="sub">Il tuo denaro, sotto controllo.</div>
+    <button class="light" id="initialBtn">Imposta saldo iniziale</button>
+  </section>
+
+  <section class="stats">
+    <article class="card">
+      <span>↗ Entrate</span>
+      <strong class="green" id="income">0,00 €</strong>
+    </article>
+    <article class="card">
+      <span>↘ Spese</span>
+      <strong class="red" id="expenses">0,00 €</strong>
+    </article>
+  </section>
+
+  <section class="card">
+    <h2>🐷 I miei risparmi</h2>
+    <div class="saving-number" id="savings">0,00 €</div>
+    <div class="progress"><div id="progress"></div></div>
+    <div class="between">
+      <small id="goalText">0 € di 50 €</small>
+      <small id="percent">0%</small>
+    </div>
+    <label for="goal">Il mio obiettivo (€)</label>
+    <input id="goal" type="number" min="1" step="1" value="50">
+  </section>
+
+  <section class="card">
+    <h2>➕ Nuovo movimento</h2>
+    <form id="movementForm">
+      <label for="type">Tipo di movimento</label>
+      <select id="type">
+        <option value="income">Entrata</option>
+        <option value="expense">Spesa</option>
+        <option value="save">Metti da parte</option>
+        <option value="withdraw">Preleva dai risparmi</option>
+      </select>
+      <label for="amount">Importo (€)</label>
+      <input id="amount" type="number" min="0.01" step="0.01" placeholder="Es. 10,00" required>
+      <label for="description">Descrizione</label>
+      <input id="description" maxlength="70" placeholder="Es. Regalo di compleanno">
+      <button class="primary" type="submit">Registra movimento</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>📊 Questo mese</h2>
+    <div class="between"><span>Entrate</span><strong id="monthIncome">0 €</strong></div>
+    <div class="between"><span>Spese</span><strong id="monthExpense">0 €</strong></div>
+    <div class="between"><span>Risparmio netto</span><strong id="monthSaving">0 €</strong></div>
+  </section>
+
+  <section class="card">
+    <h2>📒 Ultimi movimenti</h2>
+    <div id="history" class="empty">Ancora nessun movimento.</div>
+    <button class="secondary" id="exportBtn">Esporta registro CSV</button>
+  </section>
+
+  <p class="notice">🔒 I tuoi dati sono salvati localmente sul dispositivo. Non inserire PIN, password o dati bancari.</p>
+</main>
+<footer>MY WALLET · GESTISCI BENE I TUOI SOLDI 💚</footer>
+<script src="app.js"></script>
+</body>
+</html>
