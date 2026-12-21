@@ -1,89 +1,246 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#173d2e">
-  <meta name="description" content="Il mio portafoglio personale">
-  <title>My Wallet</title>
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172b25">
+<title>My Money</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f2;color:#202b25;
+font-family:system-ui,-apple-system,sans-serif}
+header{background:#172b25;color:white;padding:25px 20px;
+border-radius:0 0 25px 25px}
+header h1{margin:0;font-size:26px}
+header p{color:#c3d2c8;margin:5px 0}
+main{max-width:600px;margin:auto;padding:16px}
+.card{background:white;border-radius:17px;padding:17px;
+margin-bottom:14px;box-shadow:0 2px 12px #00000008}
+.small{color:#78847c;font-size:13px}
+.balance{font-size:35px;font-weight:750;margin:8px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#f4f7f4;padding:13px;border-radius:12px}
+.stat strong{display:block;font-size:20px;margin-top:5px}
+h2{font-size:17px;margin:0 0 14px}
+input,select{width:100%;padding:12px;border:1px solid #dce3dd;
+border-radius:10px;font-size:16px;background:white;margin:6px 0 12px}
+button{border:0;border-radius:11px;background:#246b4c;
+color:white;padding:13px;font-size:15px;font-weight:650;
+width:100%;cursor:pointer}
+.secondary{background:#e8eee9;color:#24563e}
+.danger{background:#f8e9e7;color:#a33d35}
+.row{display:flex;justify-content:space-between;align-items:center;
+gap:10px;margin:10px 0}
+.entry{border-top:1px solid #edf0ed;padding:12px 0}
+.green{color:#218653}.red{color:#bd5147}
+.bar{height:12px;background:#e8eee9;border-radius:20px;overflow:hidden}
+.fill{height:100%;background:#269b64;width:0%}
+footer{text-align:center;color:#849087;font-size:12px;padding:20px}
+</style>
 </head>
 <body>
 <header>
-  <div class="brand">
-    <div class="logo">♧</div>
-    <div><h1>My Wallet</h1><small>IL MIO PORTAFOGLIO</small></div>
-  </div>
-  <div class="hello">Bentornato! 💚</div>
+<h1>💚 My Money</h1>
+<p>Il mio portafoglio personale</p>
 </header>
-
 <main>
-  <section class="hero">
-    <small>SALDO DISPONIBILE SULLA CARTA</small>
-    <div class="big" id="balance">0,00 €</div>
-    <div class="sub">Il tuo denaro, sotto controllo.</div>
-    <button class="light" id="initialBtn">Imposta saldo iniziale</button>
-  </section>
 
-  <section class="stats">
-    <article class="card">
-      <span>↗ Entrate</span>
-      <strong class="green" id="income">0,00 €</strong>
-    </article>
-    <article class="card">
-      <span>↘ Spese</span>
-      <strong class="red" id="expenses">0,00 €</strong>
-    </article>
-  </section>
+<section class="card">
+<div class="small">SALDO DELLA CARTA</div>
+<div class="balance" id="balance">0,00 €</div>
+<div class="small">Aggiorna il saldo iniziale con quello reale.</div>
+<button class="secondary" onclick="setInitial()">Imposta saldo iniziale</button>
+</section>
 
-  <section class="card">
-    <h2>🐷 I miei risparmi</h2>
-    <div class="saving-number" id="savings">0,00 €</div>
-    <div class="progress"><div id="progress"></div></div>
-    <div class="between">
-      <small id="goalText">0 € di 50 €</small>
-      <small id="percent">0%</small>
-    </div>
-    <label for="goal">Il mio obiettivo (€)</label>
-    <input id="goal" type="number" min="1" step="1" value="50">
-  </section>
+<section class="grid">
+<div class="card">
+<div class="small">Entrate</div>
+<strong class="green" id="income">0,00 €</strong>
+</div>
+<div class="card">
+<div class="small">Spese</div>
+<strong class="red" id="expenses">0,00 €</strong>
+</div>
+<div class="card">
+<div class="small">Risparmi accumulati</div>
+<strong id="savings">0,00 €</strong>
+</div>
+<div class="card">
+<div class="small">Patrimonio totale</div>
+<strong id="total">0,00 €</strong>
+</div>
+</section>
 
-  <section class="card">
-    <h2>➕ Nuovo movimento</h2>
-    <form id="movementForm">
-      <label for="type">Tipo di movimento</label>
-      <select id="type">
-        <option value="income">Entrata</option>
-        <option value="expense">Spesa</option>
-        <option value="save">Metti da parte</option>
-        <option value="withdraw">Preleva dai risparmi</option>
-      </select>
-      <label for="amount">Importo (€)</label>
-      <input id="amount" type="number" min="0.01" step="0.01" placeholder="Es. 10,00" required>
-      <label for="description">Descrizione</label>
-      <input id="description" maxlength="70" placeholder="Es. Regalo di compleanno">
-      <button class="primary" type="submit">Registra movimento</button>
-    </form>
-  </section>
+<section class="card">
+<h2>➕ Registra un movimento</h2>
+<label>Tipo</label>
+<select id="type">
+<option value="income">Entrata</option>
+<option value="expense">Spesa</option>
+<option value="save">Trasferimento ai risparmi</option>
+<option value="withdraw">Prelievo dai risparmi</option>
+</select>
+<label>Importo (€)</label>
+<input id="amount" type="number" min="0.01" step="0.01" placeholder="Es. 10">
+<label>Descrizione</label>
+<input id="description" placeholder="Es. Regalo, merenda...">
+<button onclick="addEntry()">Registra movimento</button>
+</section>
 
-  <section class="card">
-    <h2>📊 Questo mese</h2>
-    <div class="between"><span>Entrate</span><strong id="monthIncome">0 €</strong></div>
-    <div class="between"><span>Spese</span><strong id="monthExpense">0 €</strong></div>
-    <div class="between"><span>Risparmio netto</span><strong id="monthSaving">0 €</strong></div>
-  </section>
+<section class="card">
+<h2>🎯 Il mio obiettivo</h2>
+<div class="row">
+<strong id="goalText">0 € di 50 €</strong>
+<span id="percentage">0%</span>
+</div>
+<div class="bar"><div class="fill" id="progress"></div></div>
+<label>Obiettivo di risparmio (€)</label>
+<input id="goal" type="number" min="1" value="50"
+onchange="setGoal()">
+</section>
 
-  <section class="card">
-    <h2>📒 Ultimi movimenti</h2>
-    <div id="history" class="empty">Ancora nessun movimento.</div>
-    <button class="secondary" id="exportBtn">Esporta registro CSV</button>
-  </section>
+<section class="card">
+<h2>📊 Riepilogo del mese</h2>
+<div class="row"><span>Entrate</span><strong id="monthIncome">0 €</strong></div>
+<div class="row"><span>Spese</span><strong id="monthExpense">0 €</strong></div>
+<div class="row"><span>Risparmio netto</span><strong id="monthSaving">0 €</strong></div>
+</section>
 
-  <p class="notice">🔒 I tuoi dati sono salvati localmente sul dispositivo. Non inserire PIN, password o dati bancari.</p>
+<section class="card">
+<h2>📒 Ultimi movimenti</h2>
+<div id="history" class="small">Ancora nessun movimento.</div>
+<button class="secondary" onclick="exportData()">Esporta il mio registro CSV</button>
+<button class="danger" style="margin-top:10px"
+onclick="clearData()">Cancella tutti i dati</button>
+</section>
+
+<footer>
+My Money · Il tuo piccolo progetto finanziario 💚<br>
+I dati rimangono nel browser di questo dispositivo.
+</footer>
 </main>
-<footer>MY WALLET · GESTISCI BENE I TUOI SOLDI 💚</footer>
-<script src="app.js"></script>
+
+<script>
+const KEY="my_money_personal_v1";
+let data=JSON.parse(localStorage.getItem(KEY)) ||
+{initial:0,goal:50,entries:[]};
+
+function euro(n){
+return Number(n).toLocaleString("it-IT",
+{style:"currency",currency:"EUR"});
+}
+function save(){
+localStorage.setItem(KEY,JSON.stringify(data));
+render();
+}
+function totals(){
+let income=0,expenses=0,savings=0;
+data.entries.forEach(e=>{
+if(e.type==="income")income+=e.amount;
+if(e.type==="expense")expenses+=e.amount;
+if(e.type==="save")savings+=e.amount;
+if(e.type==="withdraw")savings-=e.amount;
+});
+return {income,expenses,savings,
+balance:data.initial+income-expenses-
+data.entries.filter(e=>e.type==="save").reduce((s,e)=>s+e.amount,0)+
+data.entries.filter(e=>e.type==="withdraw").reduce((s,e)=>s+e.amount,0)};
+}
+function setInitial(){
+let n=prompt("Saldo attuale della carta (€):",data.initial);
+if(n!==null && n.trim()!=="" && Number(n)>=0){
+data.initial=Number(n);save();
+}}
+function setGoal(){
+let n=Number(document.getElementById("goal").value);
+if(n>0){data.goal=n;save();}
+}
+function addEntry(){
+let amount=Number(document.getElementById("amount").value);
+let type=document.getElementById("type").value;
+let description=document.getElementById("description").value.trim();
+if(!amount||amount<=0){alert("Inserisci un importo valido.");return;}
+let t=totals();
+if((type==="expense"||type==="save")&&amount>t.balance){
+alert("Non hai abbastanza soldi sulla carta.");return;
+}
+if(type==="withdraw"&&amount>t.savings){
+alert("Non hai abbastanza risparmi registrati.");return;
+}
+data.entries.push({amount,type,
+description:description||"Movimento",
+date:new Date().toISOString()});
+document.getElementById("amount").value="";
+document.getElementById("description").value="";
+save();
+}
+function render(){
+let t=totals();
+document.getElementById("balance").textContent=euro(t.balance);
+document.getElementById("income").textContent=euro(t.income);
+document.getElementById("expenses").textContent=euro(t.expenses);
+document.getElementById("savings").textContent=euro(t.savings);
+document.getElementById("total").textContent=euro(t.balance+t.savings);
+document.getElementById("goal").value=data.goal;
+let pct=Math.min(100,Math.max(0,t.savings/data.goal*100));
+document.getElementById("progress").style.width=pct+"%";
+document.getElementById("percentage").textContent=Math.round(pct)+"%";
+document.getElementById("goalText").textContent=
+euro(t.savings)+" di "+euro(data.goal);
+
+let now=new Date();
+let monthly=data.entries.filter(e=>{
+let d=new Date(e.date);
+return d.getMonth()===now.getMonth()&&
+d.getFullYear()===now.getFullYear();
+});
+let mi=monthly.filter(e=>e.type==="income").reduce((s,e)=>s+e.amount,0);
+let me=monthly.filter(e=>e.type==="expense").reduce((s,e)=>s+e.amount,0);
+let ms=monthly.filter(e=>e.type==="save").reduce((s,e)=>s+e.amount,0)-
+monthly.filter(e=>e.type==="withdraw").reduce((s,e)=>s+e.amount,0);
+document.getElementById("monthIncome").textContent=euro(mi);
+document.getElementById("monthExpense").textContent=euro(me);
+document.getElementById("monthSaving").textContent=euro(ms);
+
+let labels={income:"Entrata",expense:"Spesa",
+save:"Risparmio",withdraw:"Prelievo risparmi"};
+let h=document.getElementById("history");
+if(!data.entries.length){h.textContent="Ancora nessun movimento.";return;}
+h.innerHTML="";
+[...data.entries].reverse().forEach(e=>{
+let div=document.createElement("div");
+div.className="entry row";
+let left=document.createElement("div");
+let name=document.createElement("strong");
+name.textContent=e.description;
+let date=document.createElement("div");
+date.className="small";
+date.textContent=labels[e.type]+" · "+
+new Date(e.date).toLocaleDateString("it-IT");
+left.append(name,date);
+let right=document.createElement("strong");
+right.textContent=(e.type==="income"||e.type==="withdraw"?"+":"-")+euro(e.amount);
+right.className=e.type==="income"||e.type==="withdraw"?"green":"red";
+div.append(left,right);h.append(div);
+});
+}
+function exportData(){
+let rows=[["Data","Tipo","Descrizione","Importo"]];
+data.entries.forEach(e=>rows.push([
+new Date(e.date).toLocaleDateString("it-IT"),
+e.type,e.description,e.amount]));
+let csv="\uFEFF"+rows.map(r=>r.map(v=>
+'"'+String(v).replace(/"/g,'""')+'"').join(";")).join("\n");
+let a=document.createElement("a");
+a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+a.download="my-money-registro.csv";a.click();
+URL.revokeObjectURL(a.href);
+}
+function clearData(){
+if(confirm("Vuoi cancellare definitivamente tutti i dati?")){
+data={initial:0,goal:50,entries:[]};save();
+}}
+render();
+</script>
 </body>
 </html>
